@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    container_name: cloud-resume-fastapi
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_PATH: /data/visitors.db
+    volumes:
+      - /opt/cloud-resume-api/visitors.db:/data/visitors.db

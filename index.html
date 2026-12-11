@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Feres Douik - Full-Stack and Mobile App Developer">
+<title>Feres Douik | Developer Resume</title>
+<style>
+:root {
+  --bg:#080511; --panel:#120d20; --purple:#a78bfa;
+  --text:#f5f3ff; --muted:#aaa2bb; --border:#302442;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(ellipse at 50% 0%,#28134a 0%,var(--bg) 55%);
+  color:var(--text);font-family:Inter,system-ui,sans-serif;
+  line-height:1.7;
+}
+.container{width:min(1050px,90%);margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:25px 0}
+.logo{font-weight:800;font-size:21px;color:var(--purple)}
+nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:14px}
+nav a:hover{color:white}
+.hero{padding:105px 0 85px}
+.tag{color:var(--purple);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.1;margin:20px 0}
+h1 span{color:var(--purple)}
+.hero p{max-width:650px;color:var(--muted);font-size:17px}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{padding:12px 21px;border-radius:9px;text-decoration:none;font-weight:600;font-size:14px}
+.primary{background:var(--purple);color:#160d28}
+.secondary{border:1px solid var(--border);color:white}
+section{padding:55px 0}
+.section-title{font-size:27px;margin-bottom:25px}
+.section-title span{color:var(--purple)}
+.about,.project,.skill,.certificate{
+  background:rgba(24,17,38,.8);border:1px solid var(--border);
+  border-radius:15px;padding:24px;
+}
+.about p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.project h3{font-size:19px;margin-bottom:8px}
+.project p{color:var(--muted);font-size:14px}
+.project small{display:inline-block;color:var(--purple);margin-top:15px}
+.skills{display:flex;flex-wrap:wrap;gap:12px}
+.skill{padding:10px 17px;color:#ddd3f5;font-size:14px}
+.certificate{display:flex;align-items:center;gap:15px}
+.certificate p{color:var(--muted);font-size:14px}
+.counter{text-align:center;padding:30px;background:linear-gradient(135deg,#24133e,#120d20);border:1px solid var(--border);border-radius:15px}
+.counter strong{display:block;font-size:38px;color:var(--purple)}
+.counter p{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--purple);text-decoration:none}
+@media(max-width:650px){
+ nav{align-items:flex-start;gap:15px;flex-direction:column}
+ nav a{margin:0 14px 0 0}
+ .hero{padding:70px 0 50px}
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<nav>
+  <div class="logo">FD.</div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="tag">Full-Stack & Mobile App Developer</div>
+  <h1>Hi, I'm Feres<br><span>Douik.</span></h1>
+  <p>
+    I build modern web applications, mobile experiences and practical
+    software solutions. Passionate about technology, automation and AI.
+    Based in Sousse, Tunisia.
+  </p>
+  <div class="actions">
+    <a class="btn primary" href="#projects">Explore my work ↗</a>
+    <a class="btn secondary" href="https://github.com/feresdouik" target="_blank" rel="noopener">GitHub Profile</a>
+  </div>
+</header>
+
+<section id="about">
+  <h2 class="section-title">About <span>Me</span></h2>
+  <div class="about">
+    <p>
+      I'm a developer focused on building useful digital products,
+      from full-stack platforms and mobile applications to AI-powered
+      tools and automation systems. I enjoy taking ideas from concept
+      to working software.
+    </p>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Featured <span>Projects</span></h2>
+  <div class="grid">
+    <article class="project">
+      <h3>RADARI</h3>
+      <p>A visa appointment monitoring SaaS project with dashboards,
+      monitoring configurations and notifications.</p>
+      <small>Next.js · TypeScript · Prisma</small>
+    </article>
+    <article class="project">
+      <h3>StylePilot</h3>
+      <p>An AI-powered research project exploring fashion trends and
+      product intelligence.</p>
+      <small>Python · AI · APIs</small>
+    </article>
+    <article class="project">
+      <h3>PayPilot</h3>
+      <p>A payment-focused software project designed around digital
+      payment workflows.</p>
+      <small>Web Development · APIs</small>
+    </article>
+    <article class="project">
+      <h3>OrderGuard AI</h3>
+      <p>An AI project focused on smarter order analysis and
+      operational workflows.</p>
+      <small>AI · Full-Stack Development</small>
+    </article>
+    <article class="project">
+      <h3>Tunisino Brand</h3>
+      <p>An e-commerce experience for a clothing brand, with
+      multilingual shopping and order workflows.</p>
+      <small>Next.js · E-commerce</small>
+    </article>
+    <article class="project">
+      <h3>NEXORA</h3>
+      <p>A mobile application concept for travel agency client
+      management and document workflows.</p>
+      <small>Flutter · Dart</small>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Technical <span>Skills</span></h2>
+  <div class="skills">
+    <div class="skill">JavaScript</div>
+    <div class="skill">TypeScript</div>
+    <div class="skill">Python</div>
+    <div class="skill">React</div>
+    <div class="skill">Next.js</div>
+    <div class="skill">Node.js</div>
+    <div class="skill">Flutter</div>
+    <div class="skill">Dart</div>
+    <div class="skill">PostgreSQL</div>
+    <div class="skill">Prisma</div>
+    <div class="skill">Git & GitHub</div>
+    <div class="skill">Docker</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Certificates & <span>Recognition</span></h2>
+  <div class="certificate">
+    <div style="font-size:30px">🏆</div>
+    <div>
+      <h3>AMD AI League</h3>
+      <p>Certificate of Completion</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="counter">
+    <strong id="visits">Connecting...</strong>
+    <p>VISITORS TO THIS RESUME</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Let's <span>Connect</span></h2>
+  <div class="about">
+    <p>Interested in software development, collaboration or new opportunities?</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/feresdouik" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn secondary" href="mailto:contact@example.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Feres Douik · Built and deployed on Vultr Cloud
+  <br><a href="https://github.com/feresdouik">GitHub</a>
+</footer>
+</div>
+
+<script>
+fetch('/api/visits', { method: 'POST' })
+  .then(response => {
+    if (!response.ok) throw new Error('API unavailable');
+    return response.json();
+  })
+  .then(data => {
+    document.getElementById('visits').textContent =
+      Number(data.visits).toLocaleString();
+  })
+  .catch(() => {
+    document.getElementById('visits').textContent = 'Unavailable';
+  });
+</script>
+</body>
+</html>
