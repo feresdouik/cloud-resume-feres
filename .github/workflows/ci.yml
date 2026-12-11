@@ -1,4 +1,4 @@
-name: Cloud Resume CI
+name: Cloud Resume CI/CD
 
 on:
   push:
@@ -29,3 +29,58 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t cloud-resume-api .
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install SSH and rsync
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openssh-client rsync
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.VULTR_SSH_KEY }}
+          VULTR_HOST: ${{ secrets.VULTR_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$VULTR_HOST" >> ~/.ssh/known_hosts
+
+      - name: Copy project to Vultr
+        env:
+          VULTR_HOST: ${{ secrets.VULTR_HOST }}
+          VULTR_USER: ${{ secrets.VULTR_USER }}
+        run: |
+          rsync -az \
+            --exclude='.git/' \
+            --exclude='.env*' \
+            --exclude='*.db' \
+            --exclude='node_modules/' \
+            ./ "$VULTR_USER@$VULTR_HOST:/opt/cloud-resume-challenge/"
+
+      - name: Deploy FastAPI
+        env:
+          VULTR_HOST: ${{ secrets.VULTR_HOST }}
+          VULTR_USER: ${{ secrets.VULTR_USER }}
+        run: |
+          ssh "$VULTR_USER@$VULTR_HOST" \
+            'cd /opt/cloud-resume-challenge &&
+             docker compose up -d --build api &&
+             for i in $(seq 1 15); do
+               if curl -fsS http://127.0.0.1:8000/api/health; then
+                 curl -fsS http://127.0.0.1:8000/api/visits
+                 exit 0
+               fi
+               sleep 2
+             done
+             echo "FastAPI health check failed"
+             exit 1'
